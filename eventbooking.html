@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Booking Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-box {
+            background: white;
+            width: 400px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px black;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        .btn-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Event Booking Form</h2>
+
+    <form id="eventForm">
+
+        <div class="step active">
+            <h3>Step 1: Attendee Details</h3>
+            <input type="text" placeholder="Full Name" id="name" required>
+            <input type="email" placeholder="Email Address" id="email" required>
+            <input type="text" placeholder="Mobile Number" id="mobile" required>
+
+            <div class="btn-box">
+                <span></span>
+                <button type="button" id="nextBtn">Next</button>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Event Details</h3>
+            <input type="text" placeholder="Event Name" id="event" required>
+            <input type="date" id="date" required>
+            <input type="number" placeholder="Number of Tickets" id="tickets" required>
+
+            <div class="btn-box">
+                <button type="button" id="prevBtn">Previous</button>
+                <button type="submit">Submit</button>
+            </div>
+
+            <div style="text-align:center; margin-top:10px;">
+                <button type="reset" id="resetBtn">Reset</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    let currentStep = 0;
+    let steps = document.querySelectorAll(".step");
+
+    let nextBtn = document.getElementById("nextBtn");
+    let prevBtn = document.getElementById("prevBtn");
+    let form = document.getElementById("eventForm");
+    let resetBtn = document.getElementById("resetBtn");
+
+    function showStep(step) {
+        steps.forEach(function(s) {
+            s.classList.remove("active");
+        });
+        steps[step].classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", function() {
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+
+    prevBtn.addEventListener("click", function() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Event Booked Successfully");
+        form.reset();
+        currentStep = 0;
+        showStep(currentStep);
+    });
+
+    resetBtn.addEventListener("click", function() {
+        currentStep = 0;
+        showStep(currentStep);
+    });
+</script>
+
+</body>
+</html>
